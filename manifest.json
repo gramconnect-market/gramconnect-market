@@ -1,0 +1,17 @@
+{
+  "name": "GramConnect Market",
+  "short_name": "GCM Market",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#176b45",
+  "description": "Shop local groceries and products from nearby villages.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

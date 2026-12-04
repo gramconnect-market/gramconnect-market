@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b45"><meta name="description" content="Shop local groceries and products from nearby villages.">
+<title>GramConnect Market</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+:root{--g:#176b45;--g2:#e9f5ed;--ink:#183328;--muted:#68776f;--line:#e3ebe5;--bg:#f6f8f6;--white:#fff;--orange:#fff2df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:780px;margin:auto;min-height:100vh;padding-bottom:82px}
+header{background:linear-gradient(135deg,#125c39,#248653);color:#fff;padding:17px 16px 20px;border-radius:0 0 23px 23px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.brand{font-weight:850;font-size:21px}.tag{font-size:11px;opacity:.9}
+select.lang{width:auto;color:white;background:#ffffff18;border:1px solid #ffffff66;padding:7px;border-radius:10px}
+.loc{margin-top:17px;font-size:12px;opacity:.9}.locrow{display:flex;align-items:center;gap:8px}.locrow select{max-width:100%;background:#ffffff18;color:white;border:1px solid #ffffff66;border-radius:10px;padding:7px}
+.search{display:flex;background:white;border-radius:13px;padding:4px;margin-top:13px}.search input{flex:1;min-width:0;border:0;padding:10px;outline:0}.search button{background:var(--g);color:white;border:0;border-radius:10px;padding:0 15px}
+main{padding:16px}.view{display:none}.view.active{display:block}.head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px}.head h2{font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}.cat b{display:block;font-size:24px}.cat span{font-size:11px;font-weight:700}
+.banner{background:var(--orange);border:1px solid #f3dfc3;border-radius:15px;padding:13px;margin:16px 0;display:flex;align-items:center;gap:10px}.banner div{flex:1}.banner strong{font-size:13px}.banner p{margin:2px 0 0;font-size:11px;color:#765a36}
+.btn{background:var(--g);color:white;border:0;border-radius:11px;padding:10px 13px;font-weight:750}.btn.secondary{background:white;color:var(--g);border:1px solid var(--line)}.btn.danger{background:#a83232}.btn:disabled{opacity:.45;cursor:not-allowed}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.pic{height:104px;background:var(--g2);display:grid;place-items:center;font-size:43px}.pbody{padding:10px}.pname{font-size:14px;font-weight:800;min-height:38px}.price{color:var(--g);font-weight:850;margin:4px 0}.muted{font-size:11px;color:var(--muted)}.pactions{display:flex;gap:6px;margin-top:9px}.pactions button{flex:1;padding:8px 5px;font-size:11px}
+.filters{display:flex;gap:7px;overflow:auto;padding:1px 0 12px}.chip{border:1px solid var(--line);border-radius:30px;background:white;padding:7px 11px;white-space:nowrap;font-size:11px}.chip.active{background:var(--g);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px}.panel h3{margin:0 0 8px;font-size:15px}.field{display:grid;gap:5px;margin-bottom:11px}.field label{font-size:11px;font-weight:750;color:var(--muted)}input,select,textarea{width:100%;border:1px solid #d9e4dc;border-radius:10px;padding:10px;background:white;color:var(--ink)}textarea{min-height:70px}
+.note{background:#eff5f0;border-radius:11px;padding:10px;font-size:11px;color:#4b6255;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.cartline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.cartline:last-child{border:0}
+.shop{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px}.shop strong{font-size:14px}.shop .muted{margin-top:3px}
+.empty{background:white;border:1px dashed #cbd9ce;border-radius:14px;padding:20px;text-align:center;color:var(--muted);font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:5}.nav{max-width:780px;margin:auto;display:flex;justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}.nav button{border:0;background:none;color:var(--muted);font-size:10px;display:grid;justify-items:center;gap:2px}.nav b{font-size:20px}.nav button.active{color:var(--g);font-weight:850}
+small{color:var(--muted)}footer{text-align:center;padding:18px;color:var(--muted);font-size:10px}
+@media(min-width:600px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.pic{height:125px}}
+</style></head>
+<body><div class="app">
+<header>
+ <div class="top"><div><div class="brand">🛒 GramConnect Market</div><div class="tag" data-t="tag">Your village. Your marketplace.</div></div>
+ <select class="lang" id="language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="mr">मराठी</option><option value="pa">ਪੰਜਾਬੀ</option></select></div>
+ <div class="loc" data-t="deliveryTo">DELIVER TO</div><div class="locrow">📍 <select id="village"><option>Rampur, Uttar Pradesh</option><option>Shivpur, Bihar</option><option>Greenfield, Madhya Pradesh</option><option>Amgaon, Maharashtra</option><option>Demo Village, Rajasthan</option></select></div>
+ <div class="search"><input id="search" placeholder="Search rice, vegetables, shops..." data-ph="search"><button id="searchBtn">⌕</button></div>
+</header>
+<main>
+<section id="home" class="view active">
+ <div class="head"><h2 data-t="categories">Shop by category</h2><small data-t="sample">Demo products</small></div>
+ <div class="grid" id="cats"></div>
+ <div class="banner"><div><strong data-t="localSeller">Are you a local shopkeeper or producer?</strong><p data-t="sellLine">List your products and reach nearby villages.</p></div><button class="btn" onclick="go('sell')" data-t="sellNow">Sell</button></div>
+ <div class="head"><h2 data-t="popular">Products near you</h2><small id="productCount"></small></div>
+ <div class="filters" id="filters"></div><div class="products" id="products"></div>
+</section>
+<section id="cart" class="view">
+ <div class="head"><h2 data-t="yourCart">Your cart</h2></div><div class="panel" id="cartContents"></div>
+ <div class="panel"><h3 data-t="checkout">Checkout</h3>
+  <div class="field"><label data-t="customerName">Your name</label><input id="buyerName" placeholder="Full name"></div>
+  <div class="field"><label data-t="phone">Phone number</label><input id="buyerPhone" inputmode="tel" placeholder="10-digit phone number"></div>
+  <div class="field"><label data-t="address">Delivery address / village</label><textarea id="buyerAddress" placeholder="House, street, village, district, PIN"></textarea></div>
+  <div class="field"><label data-t="fulfilment">Order method</label><select id="fulfilment"><option value="delivery">Home delivery</option><option value="pickup">Customer pickup from shop</option></select></div>
+  <div class="field"><label data-t="payment">Payment method</label><select id="payment"><option value="COD">Cash on Delivery / Pay at pickup</option><option value="UPI">UPI (pay directly to seller)</option></select></div>
+  <button class="btn" style="width:100%" id="placeOrder" data-t="placeOrder">Place order</button>
+  <p class="muted" data-t="upiNote">UPI in this demo opens your UPI app using the seller UPI ID entered by the seller. Payment is not automatically verified.</p>
+ </div>
+ <div id="orderMessage"></div>
+</section>
+<section id="shops" class="view">
+ <div class="head"><h2 data-t="nearbyShops">Local shop directory</h2></div>
+ <div class="note" data-t="shopNote">Demo directory. Shop owners can add their details in the Sell section.</div>
+ <div id="shopList"></div>
+</section>
+<section id="sell" class="view">
+ <div class="head"><h2 data-t="sellerCorner">Seller corner</h2></div>
+ <div class="note" data-t="localOnly">Starter demo: listings and orders are stored only in this browser. To share across phones and villages, connect the included Supabase database using SETUP.md.</div>
+ <div class="panel"><h3 data-t="addProduct">Add a product</h3>
+  <div class="field"><label data-t="productName">Product name</label><input id="newName" placeholder="e.g. Fresh tomatoes"></div>
+  <div class="row"><div class="field"><label data-t="category">Category</label><select id="newCat"></select></div><div class="field"><label data-t="price">Price (₹)</label><input id="newPrice" type="number" min="1" step="0.5"></div></div>
+  <div class="row"><div class="field"><label data-t="unit">Unit</label><select id="newUnit"><option>kg</option><option>piece</option><option>litre</option><option>packet</option><option>dozen</option></select></div><div class="field"><label data-t="stock">Stock</label><input id="newStock" type="number" min="1" value="10"></div></div>
+  <div class="field"><label data-t="description">Description</label><textarea id="newDesc"></textarea></div>
+  <div class="field"><label data-t="shopName">Shop / seller name</label><input id="sellerShop" placeholder="Your shop name"></div>
+  <div class="field"><label data-t="sellerPhone">Seller phone</label><input id="sellerPhone" inputmode="tel"></div>
+  <div class="field"><label data-t="upiId">Seller UPI ID (optional)</label><input id="sellerUpi" placeholder="name@bank"></div>
+  <button class="btn" id="addProduct" style="width:100%" data-t="publish">Publish product</button>
+ </div>
+ <div class="panel"><h3 data-t="myOrders">Orders on this device</h3><div id="sellerOrders" class="muted"></div></div>
+</section>
+<section id="account" class="view">
+ <div class="head"><h2 data-t="account">Account & help</h2></div>
+ <div class="panel"><h3>GramConnect Market</h3><p class="muted" data-t="about">A community marketplace demo for nearby villages. Not an official government service.</p></div>
+ <div class="panel"><h3 data-t="safety">Safety tips</h3><p class="muted" data-t="safetyText">Check product quality and seller details. Never share OTP, UPI PIN, card PIN or passwords. Never enter your UPI PIN to receive money. Do not pay unknown sellers in advance.</p></div>
+ <div class="panel"><h3 data-t="emergency">Emergency</h3><p class="muted">India emergency response: 112. For emergencies call official services directly.</p><a href="tel:112">Call 112</a></div>
+ <button class="btn secondary" id="install" data-t="install">How to install on phone</button>
+</section>
+</main><footer>GramConnect Market · Local shopping, local livelihoods</footer></div>
+<nav><div class="nav">
+<button class="active" data-go="home"><b>⌂</b><span data-t="home">Home</span></button><button data-go="shops"><b>⌖</b><span data-t="shops">Shops</span></button><button data-go="cart"><b>🛒</b><span data-t="cart">Cart</span></button><button data-go="sell"><b>＋</b><span data-t="sell">Sell</span></button><button data-go="account"><b>☻</b><span data-t="account">Account</span></button>
+</div></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const T={
+en:{tag:"Your village. Your marketplace.",deliveryTo:"DELIVER TO",search:"Search rice, vegetables, shops...",categories:"Shop by category",sample:"Demo products",localSeller:"Are you a local shopkeeper or producer?",sellLine:"List your products and reach nearby villages.",sellNow:"Sell",popular:"Products near you",yourCart:"Your cart",checkout:"Checkout",customerName:"Your name",phone:"Phone number",address:"Delivery address / village",fulfilment:"Order method",payment:"Payment method",placeOrder:"Place order",upiNote:"UPI opens your UPI app using the seller UPI ID. Payment is not automatically verified.",nearbyShops:"Local shop directory",shopNote:"Demo directory. Shop owners can add their details in the Sell section.",sellerCorner:"Seller corner",localOnly:"Demo mode: products and orders are stored only on this device. Configure Supabase to share across villages.",addProduct:"Add a product",productName:"Product name",category:"Category",price:"Price (₹)",unit:"Unit",stock:"Stock",description:"Description",shopName:"Shop / seller name",sellerPhone:"Seller phone",upiId:"Seller UPI ID (optional)",publish:"Publish product",myOrders:"Orders on this device",account:"Account & help",about:"A community marketplace demo for nearby villages. Not an official government service.",safety:"Safety tips",safetyText:"Check product quality and seller details. Never share OTP, UPI PIN, card PIN or passwords. Never enter your UPI PIN to receive money. Do not pay unknown sellers in advance.",emergency:"Emergency",install:"How to install on phone",home:"Home",shops:"Shops",cart:"Cart",sell:"Sell",all:"All",veg:"Vegetables",fruit:"Fruits",grocery:"Groceries",dairy:"Dairy",snacks:"Snacks",homegoods:"Home",crafts:"Local goods",add:"Add",empty:"No products found. Try another category.",emptyCart:"Your cart is empty.",total:"Total",remove:"Remove",call:"Call shop",pickup:"Pickup",delivery:"Delivery",orderOk:"Order saved on this device.",need:"Please fill name, phone, address and add items to cart.",noShop:"No shop listed yet.",shop:"Shop",ordered:"Order",payUPI:"Continue to UPI app",cod:"Cash on Delivery / pay at pickup",upi:"UPI",quantity:"Qty",unitEach:"each"},
+hi:{tag:"आपका गांव। आपका बाजार।",deliveryTo:"यहां डिलीवरी",search:"चावल, सब्जियां, दुकान खोजें...",categories:"श्रेणी से खरीदें",sample:"डेमो उत्पाद",localSeller:"क्या आप दुकानदार या उत्पादक हैं?",sellLine:"अपने उत्पाद सूचीबद्ध करें और आसपास के गांवों तक पहुंचें।",sellNow:"बेचें",popular:"आपके पास के उत्पाद",yourCart:"आपकी टोकरी",checkout:"ऑर्डर करें",customerName:"आपका नाम",phone:"फोन नंबर",address:"पता / गांव",fulfilment:"ऑर्डर का तरीका",payment:"भुगतान का तरीका",placeOrder:"ऑर्डर दें",upiNote:"UPI चुनने पर विक्रेता की UPI ID से ऐप खुलेगा। भुगतान अपने आप सत्यापित नहीं होगा।",nearbyShops:"स्थानीय दुकानों की सूची",shopNote:"डेमो सूची। दुकानदार Sell सेक्शन में दुकान जोड़ सकते हैं।",sellerCorner:"विक्रेता सेक्शन",localOnly:"डेमो: उत्पाद और ऑर्डर केवल इसी फोन में सेव होते हैं। कई गांवों में साझा करने के लिए Supabase जोड़ें।",addProduct:"उत्पाद जोड़ें",productName:"उत्पाद का नाम",category:"श्रेणी",price:"कीमत (₹)",unit:"इकाई",stock:"स्टॉक",description:"विवरण",shopName:"दुकान / विक्रेता का नाम",sellerPhone:"विक्रेता फोन",upiId:"विक्रेता UPI ID (वैकल्पिक)",publish:"उत्पाद प्रकाशित करें",myOrders:"इस फोन के ऑर्डर",account:"खाता और मदद",about:"आसपास के गांवों के लिए सामुदायिक बाजार डेमो। सरकारी सेवा नहीं।",safety:"सुरक्षा सुझाव",safetyText:"उत्पाद और विक्रेता की जांच करें। OTP, UPI PIN, कार्ड PIN या पासवर्ड साझा न करें। पैसे पाने के लिए UPI PIN न डालें। अनजान विक्रेता को पहले भुगतान न करें।",emergency:"आपातकाल",install:"फोन में इंस्टॉल कैसे करें",home:"होम",shops:"दुकानें",cart:"टोकरी",sell:"बेचें",all:"सभी",veg:"सब्जियां",fruit:"फल",grocery:"किराना",dairy:"डेयरी",snacks:"नाश्ता",homegoods:"घर",crafts:"स्थानीय सामान",add:"जोड़ें",empty:"उत्पाद नहीं मिले। दूसरी श्रेणी चुनें।",emptyCart:"आपकी टोकरी खाली है।",total:"कुल",remove:"हटाएं",call:"दुकान पर कॉल",pickup:"खुद लें",delivery:"डिलीवरी",orderOk:"ऑर्डर इस फोन में सेव हुआ।",need:"नाम, फोन, पता भरें और सामान टोकरी में जोड़ें।",noShop:"अभी कोई दुकान सूचीबद्ध नहीं है।",shop:"दुकान",ordered:"ऑर्डर",payUPI:"UPI ऐप खोलें",cod:"कैश ऑन डिलीवरी / दुकान से लेते समय भुगतान",upi:"UPI",quantity:"मात्रा",unitEach:"प्रति इकाई"}
+};
+const categories=[["all","🌐"],["veg","🥬"],["fruit","🍎"],["grocery","🌾"],["dairy","🥛"],["snacks","🍪"],["homegoods","🧹"],["crafts","🧺"]];
+const seeds=[
+["Rice","grocery",58,"kg","🌾","Rampur Kirana","9876500001","shop@upi"],
+["Fresh tomatoes","veg",30,"kg","🍅","Shivpur Fresh Farm","9876500002",""],
+["Bananas","fruit",45,"dozen","🍌","Greenfield Fruits","9876500003",""],
+["Milk","dairy",28,"litre","🥛","Rampur Dairy","9876500004",""],
+["Wheat flour","grocery",42,"kg","🌾","Rampur Kirana","9876500001","shop@upi"],
+["Homemade snacks","snacks",80,"packet","🍘","Amgaon Home Foods","9876500005",""],
+["Handmade basket","crafts",150,"piece","🧺","Village Crafts","9876500006",""]
+];
+let products=JSON.parse(localStorage.getItem("gcm_products")||"null");
+if(!products){products=seeds.map((s,i)=>({id:"demo"+i,name:s[0],cat:s[1],price:s[2],unit:s[3],emoji:s[4],shop:s[5],phone:s[6],upi:s[7],village:["Rampur, Uttar Pradesh","Shivpur, Bihar","Greenfield, Madhya Pradesh","Amgaon, Maharashtra"][i%4],stock:20,desc:"Sample listing – confirm price and availability with seller.",demo:true}));}
+let cart=JSON.parse(localStorage.getItem("gcm_cart")||"{}"),active="all",lang="en",sb=null;
+const $=id=>document.getElementById(id);
+const money=n=>"₹"+Number(n).toFixed(2);
+function tr(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+function persist(){localStorage.setItem("gcm_products",JSON.stringify(products));localStorage.setItem("gcm_cart",JSON.stringify(cart))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function go(id){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("[data-go]").forEach(x=>x.classList.toggle("active",x.dataset.go===id));if(id==="cart")renderCart();if(id==="shops")renderShops();if(id==="sell")renderSellerOrders();window.scrollTo(0,0)}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+function renderCats(){ $("cats").innerHTML=categories.slice(1).map(([c,e])=>`<button class="cat" data-c="${c}"><b>${e}</b><span>${tr(c)}</span></button>`).join("");document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{active=b.dataset.c;renderFilters();renderProducts()});$("newCat").innerHTML=categories.slice(1).map(([c])=>`<option value="${c}">${tr(c)}</option>`).join("")}
+function renderFilters(){$("filters").innerHTML=categories.map(([c])=>`<button class="chip ${active===c?"active":""}" data-f="${c}">${tr(c)}</button>`).join("");document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{active=b.dataset.f;renderFilters();renderProducts()})}
+function renderProducts(){let q=$("search").value.toLowerCase(),v=$("village").value;let list=products.filter(p=>(active==="all"||p.cat===active)&&(!q||[p.name,p.shop,p.village,p.desc].join(" ").toLowerCase().includes(q)));$("productCount").textContent=list.length+" items";$("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="pic">${p.emoji||"🛍️"}</div><div class="pbody"><div class="pname">${esc(p.name)}</div><div class="price">${money(p.price)} / ${esc(p.unit)}</div><div class="muted">${esc(p.shop)} · ${esc(p.village)}</div><div class="pactions"><button class="btn" onclick="addCart('${esc(p.id)}')">${tr("add")}</button><button class="btn secondary" onclick="callShop('${esc(p.phone||"")}')">☎</button></div></div></article>`).join(""):`<div class="empty">${tr("empty")}</div>`}
+function addCart(id){cart[id]=(cart[id]||0)+1;persist();alert("Added to cart");}
+function callShop(phone){if(phone)location.href="tel:"+phone.replace(/[^0-9+]/g,"");else alert("Seller has not added a phone number.")}
+function renderCart(){let items=Object.entries(cart).map(([id,q])=>({p:products.find(p=>p.id===id),q})).filter(x=>x.p);let total=items.reduce((a,x)=>a+x.p.price*x.q,0);$("cartContents").innerHTML=items.length?items.map(x=>`<div class="cartline"><span>${esc(x.p.name)} × ${x.q}<br><small>${money(x.p.price)} / ${esc(x.p.unit)}</small></span><span>${money(x.p.price*x.q)} <button class="btn secondary" onclick="removeItem('${esc(x.p.id)}')">−</button></span></div>`).join("")+`<div class="cartline"><b>${tr("total")}</b><b>${money(total)}</b></div>`:`<div class="empty">${tr("emptyCart")}</div>`;$("placeOrder").disabled=!items.length}
+function removeItem(id){if(cart[id]>1)cart[id]--;else delete cart[id];persist();renderCart()}
+function renderShops(){let map={};products.forEach(p=>{let key=p.shop+"|"+p.village;if(!map[key])map[key]={shop:p.shop,village:p.village,phone:p.phone,items:0};map[key].items++});let arr=Object.values(map);$("shopList").innerHTML=arr.length?arr.map(s=>`<div class="shop"><strong>🏪 ${esc(s.shop)}</strong><div class="muted">📍 ${esc(s.village)} · ${s.items} products</div>${s.phone?`<a href="tel:${esc(s.phone)}">${tr("call")}: ${esc(s.phone)}</a>`:""}</div>`).join(""):`<div class="empty">${tr("noShop")}</div>`}
+function renderSellerOrders(){let o=JSON.parse(localStorage.getItem("gcm_orders")||"[]");$("sellerOrders").innerHTML=o.length?o.slice().reverse().map(x=>`<div class="cartline"><span>${esc(x.id)} · ${esc(x.name)}<br>${esc(x.method)} / ${esc(x.payment)}</span><b>${money(x.total)}</b></div>`).join(""):"No orders yet."}
+$("addProduct").onclick=()=>{let name=$("newName").value.trim(),price=Number($("newPrice").value),shop=$("sellerShop").value.trim(),phone=$("sellerPhone").value.trim();if(!name||price<=0||!shop||!phone){alert("Enter product, valid price, shop name and phone.");return}let cat=$("newCat").value;let emoji=(categories.find(c=>c[0]===cat)||[])[1];products.push({id:"local"+Date.now(),name,cat,price,unit:$("newUnit").value,stock:Number($("newStock").value)||1,desc:$("newDesc").value,shop,phone,upi:$("sellerUpi").value.trim(),village:$("village").value,emoji,demo:false});persist();["newName","newPrice","newDesc"].forEach(id=>$(id).value="");renderProducts();renderShops();alert("Product saved on this device.");};
+$("placeOrder").onclick=()=>{let items=Object.entries(cart).map(([id,q])=>({p:products.find(p=>p.id===id),q})).filter(x=>x.p);let name=$("buyerName").value.trim(),phone=$("buyerPhone").value.trim(),address=$("buyerAddress").value.trim();if(!items.length||!name||!phone||!address){alert(tr("need"));return}let total=items.reduce((a,x)=>a+x.p.price*x.q,0),method=$("fulfilment").value,pay=$("payment").value;let order={id:"GCM"+Date.now(),name,phone,address,method,payment:pay,total,items:items.map(x=>({name:x.p.name,qty:x.q,price:x.p.price,seller:x.p.shop,upi:x.p.upi,phone:x.p.phone})),date:new Date().toISOString()};let orders=JSON.parse(localStorage.getItem("gcm_orders")||"[]");orders.push(order);localStorage.setItem("gcm_orders",JSON.stringify(orders));cart={};persist();renderCart();renderSellerOrders();$("orderMessage").innerHTML=`<div class="panel"><b>✓ ${tr("orderOk")}</b><p class="muted">Order ${esc(order.id)} · ${money(total)}</p></div>`;if(pay==="UPI"){let first=order.items[0],upi=first.upi;if(upi){let uri=`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(first.seller)}&am=${encodeURIComponent(total.toFixed(2))}&cu=INR&tn=${encodeURIComponent(order.id)}`;location.href=uri;}else alert("Seller UPI ID not available. Contact the shop to arrange UPI payment.");}};
+$("searchBtn").onclick=()=>{active="all";renderFilters();renderProducts()};$("search").addEventListener("input",renderProducts);$("village").onchange=renderProducts;
+$("language").onchange=()=>{lang=$("language").value;document.querySelectorAll("[data-t]").forEach(el=>el.textContent=tr(el.dataset.t));$("search").placeholder=tr("search");renderCats();renderFilters();renderProducts();renderCart();renderShops()};
+$("install").onclick=()=>alert(/iPhone|iPad/i.test(navigator.userAgent)?"Open in Safari → Share → Add to Home Screen → Add.":"Open in Chrome → menu ⋮ → Install app / Add to Home screen.");
+// Optional shared Supabase connection. Set URL and publishable/anon key in config.js, then run SQL in supabase_schema.sql.
+if(window.GCM_CONFIG?.SUPABASE_URL&&window.GCM_CONFIG?.SUPABASE_ANON_KEY&&window.supabase){try{sb=window.supabase.createClient(GCM_CONFIG.SUPABASE_URL,GCM_CONFIG.SUPABASE_ANON_KEY);console.info("Supabase configured. See SETUP.md for shared database integration steps.");}catch(e){console.warn("Supabase configuration error",e)}}
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+renderCats();renderFilters();renderProducts();renderCart();renderShops();
+</script></body></html>
